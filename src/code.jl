@@ -657,6 +657,8 @@ function toexpr(O::BasicSymbolic{T}, st) where {T}
     @match O begin
         BSImpl.Const(; val) => if val isa CodegenPrimitive
             return manual_dispatch_toexpr(val, st)
+        elseif val isa BasicSymbolic && haskey(st.rewrites, val)
+            return st.rewrites[val]
         else
             return val
         end
